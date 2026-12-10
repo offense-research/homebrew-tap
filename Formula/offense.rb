@@ -13,12 +13,13 @@ class Offense < Formula
   end
 
   def install
+    ENV.prepend_path "PATH", Formula["node"].opt_bin
     (libexec/"cli").install Dir["*"]
     resource("offense-mcp").stage do
       (libexec/"mcp").install Dir["*"]
     end
     cd libexec/"mcp" do
-      system "npm", "install", "--omit=dev", "--no-audit", "--no-fund"
+      system Formula["node"].opt_bin/"npm", "install", "--omit=dev", "--no-audit", "--no-fund"
     end
     chmod 0755, libexec/"cli/src/index.mjs"
     chmod 0755, libexec/"mcp/src/index.mjs"
