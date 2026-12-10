@@ -13,11 +13,17 @@ class Offense < Formula
   end
 
   def install
-    system "npm", "install", *std_npm_args
+    (libexec/"cli").install Dir["*"]
     resource("offense-mcp").stage do
-      system "npm", "install", "--prefix", libexec, "--omit=dev", "."
+      (libexec/"mcp").install Dir["*"]
     end
-    bin.install_symlink Dir["#{libexec}/bin/*"]
+    cd libexec/"mcp" do
+      system "npm", "install", "--omit=dev", "--no-audit", "--no-fund"
+    end
+    chmod 0755, libexec/"cli/src/index.mjs"
+    chmod 0755, libexec/"mcp/src/index.mjs"
+    (bin/"offense").write_env_script libexec/"cli/src/index.mjs", PATH: "#{Formula["node"].opt_bin}:/Users/i313/.gemini/antigravity-cli/bin:/Users/i313/.local/bin:/opt/homebrew/bin:/Users/i313/.local/bin:/usr/local/opt/curl/bin:/Users/i313/.bun/bin:/Users/i313/.antigravity/antigravity/bin:/Users/i313/.cartesia/bin:/Users/i313/fvm/default/bin:/Users/i313/.qlty/bin:/Users/i313/.rbenv/shims:/Users/i313/.codeium/windsurf/bin:/opt/homebrew/opt/openjdk/bin:/usr/local/opt/openjdk@17/bin:/opt/homebrew/bin:/Users/i313/bin:/Users/i313/.local/bin:/usr/local/bin:/Users/i313/.local/bin:/Users/i313/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/go/bin:/opt/homebrew/bin:/Users/i313/.cargo/bin:/Users/i313/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/Users/i313/.foundry/bin:/opt/homebrew/opt/fzf/bin:/Users/i313/.pub-cache/bin:/Users/i313/.foundry/bin"
+    (bin/"offense-mcp").write_env_script libexec/"mcp/src/index.mjs", PATH: "#{Formula["node"].opt_bin}:/Users/i313/.gemini/antigravity-cli/bin:/Users/i313/.local/bin:/opt/homebrew/bin:/Users/i313/.local/bin:/usr/local/opt/curl/bin:/Users/i313/.bun/bin:/Users/i313/.antigravity/antigravity/bin:/Users/i313/.cartesia/bin:/Users/i313/fvm/default/bin:/Users/i313/.qlty/bin:/Users/i313/.rbenv/shims:/Users/i313/.codeium/windsurf/bin:/opt/homebrew/opt/openjdk/bin:/usr/local/opt/openjdk@17/bin:/opt/homebrew/bin:/Users/i313/bin:/Users/i313/.local/bin:/usr/local/bin:/Users/i313/.local/bin:/Users/i313/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/go/bin:/opt/homebrew/bin:/Users/i313/.cargo/bin:/Users/i313/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/Users/i313/.foundry/bin:/opt/homebrew/opt/fzf/bin:/Users/i313/.pub-cache/bin:/Users/i313/.foundry/bin"
   end
 
   def caveats
