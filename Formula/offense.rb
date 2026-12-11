@@ -1,15 +1,15 @@
 class Offense < Formula
   desc "Offense CLI and MCP server for GitHub App PR security reviews, local diff checks, and code graph"
   homepage "https://offense.sh"
-  url "https://app.offense.sh/offense-cli-0.1.4.tgz"
-  sha256 "5ea9cb02cc2d781c1fe18c3f36348b3dbe3247247e029e5631054b1b51118827"
-  version "0.1.4"
+  url "https://app.offense.sh/offense-cli-0.1.5.tgz"
+  sha256 "4e9157687500fe13aaa2ae66372b9ac2c92949e464809eac94736372f7293c52"
+  version "0.1.5"
 
   depends_on "node"
 
   resource "offense-mcp" do
-    url "https://app.offense.sh/offense-mcp-0.2.8.tgz"
-    sha256 "ac624369f8fb3f483d530aaf14589b2c848db5d47eb95f3b30cd41f6509afff3"
+    url "https://app.offense.sh/offense-mcp-0.2.9.tgz"
+    sha256 "f17ef35d711a5be21b3fd216ac59c18d62d45641864f7bc133da4635608e027b"
   end
 
   def install
