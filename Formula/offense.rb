@@ -2,7 +2,7 @@ class Offense < Formula
   desc "Offense CLI and MCP server for GitHub App PR security reviews, local diff checks, and code graph"
   homepage "https://offense.sh"
   url "https://app.offense.sh/offense-cli-0.1.4.tgz"
-  sha256 "f2d4d764286f4099f4824769081c69619538e9590ff07689f180e5b004670ffa"
+  sha256 "16fcbd7f2d409e675faf7f14ddec182bcfd08b714a590dae2d5017c6e2632360"
   version "0.1.4"
 
   depends_on "node"
